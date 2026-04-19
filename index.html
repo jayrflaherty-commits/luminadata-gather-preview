@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × LuminaData | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> LuminaData Marketing Team · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for data recovery services — understanding customer panic moments, trust drivers, and decision journeys across Jakarta and Indonesia.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for LuminaData</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING — SERVICE PACKAGE & MESSAGING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Service Package & Messaging Concept Test</h2>
+        <div class="study-tag">New Service Tier & Landing Page Messaging Validation · n=347 · 4 Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four service messaging concepts were evaluated via conversational concept test. Respondents — Indonesian consumers who had experienced data loss in the past 12 months — engaged in adaptive dialogue exploring initial reactions, trust triggers, willingness-to-pay thresholds, and competitive comparisons against providers like Stellarinfo, Ontrack, and local Jakarta repair shops.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Trust Score</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">68%</div><div class="lbl">Would Choose Over Current</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Willingness-to-Pay Distribution (IDR)</div>
+        <div class="chart-wrap"><canvas id="c1_wtp"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Conversion Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Fear of scam/fraud</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--mars-red);">53%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Price uncertainty</span><div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--coral);">44%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Data privacy worry</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--gold);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">No success guarantee</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--teal);">31%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Jakarta location only</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--violet);">23%</div></div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'No Data No Fee' promise is the only thing that would make me trust a recovery service. Without it, I'd assume they're going to charge me even if they can't recover anything."<div class="v-meta">— Male, 36, IT Manager, Concept A: "Guarantee-Led"</div></div>
+      <div class="verbatim">"When my external hard disk died, I googled 'recovery data Jakarta' and got 50 results. They all looked the same. The one that showed a real Clean Room photo — that's who I called."<div class="v-meta">— Female, 29, Freelance Designer, Concept B: "Expertise-Led"</div></div>
+      <div class="verbatim">"Rp 1.5 juta sounded reasonable until I realized that was just the diagnostic. I need the total cost upfront or I'm walking away."<div class="v-meta">— Male, 42, Small Business Owner, Concept C: "Transparent Pricing"</div></div>
+      <div class="verbatim">"The free check-up and WhatsApp consultation — that's smart. It lowers the barrier to even picking up the phone. I'd contact Lumina Data first just because of that."<div class="v-meta">— Female, 31, Office Administrator, Concept A: "Guarantee-Led"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Sentiment & Competitive Landscape</h2>
+        <div class="study-tag">Trust Perception & Provider Equity · n=412 · 7 Providers Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Consumers who had used or considered data recovery services described their provider relationships through projective exercises, spontaneous word association, and competitive trade-off scenarios. Sentiment was scored across Lumina Data, Stellarinfo, Ontrack, iRecovery Jakarta, Dokter HDD, local repair shops (Mangga Dua/Glodok), and DIY software tools.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+37</div><div class="lbl">Lumina Data Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+14</div><div class="lbl">Stellarinfo Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">-8</div><div class="lbl">Mangga Dua Shops Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3.4×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Perceptual Map — Data Recovery Providers in Indonesia</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Premium</div>
+          <div class="pm-label bottom">Budget</div>
+          <div class="pm-label left">Opaque Process</div>
+          <div class="pm-label right">Transparent Process</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Trust Driver Radar — What Matters Most</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Sentiment Trend — Monthly Narrative Shift (Indexed to Jan 2025)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I brought my hard disk to Mangga Dua and they kept it for 3 weeks with no updates. When I got it back, nothing was recovered and they still charged me Rp 800 ribu. Never again."<div class="v-meta">— Male, 38, Spontaneous Association</div></div>
+      <div class="verbatim">"Lumina Data picked up my WhatsApp message in 10 minutes on a Saturday. That response time alone told me they were serious. The free diagnostic sealed it."<div class="v-meta">— Female, 33, Brand Personification</div></div>
+      <div class="verbatim">"Ontrack is what my IT department recommends, but it's too expensive for personal use. I need something professional but priced for Indonesia, not Europe."<div class="v-meta">— Male, 27, Competitive Trade-off</div></div>
+      <div class="verbatim">"If a data recovery service were a person, Lumina Data would be the calm friend who knows exactly what to do when you're panicking. Mangga Dua shops are the cousin who says 'I'll fix it' and makes it worse."<div class="v-meta">— Female, 41, Projective Exercise</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: OCCASION & USAGE — DATA LOSS MOMENT MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Data Loss Moment & Decision Journey Mapping</h2>
+        <div class="study-tag">Demand Space Discovery · n=389 · 1,183 Data Loss Moments Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent data loss experience in dialogue form. Our AI moderator probed on the moment of discovery, emotional state, first actions taken, providers considered, and resolution satisfaction — surfacing 11 distinct demand spaces including 3 emergent scenarios not present in Lumina Data's current marketing.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">11</div><div class="lbl">Demand Spaces Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Scenarios</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">73%</div><div class="lbl">Google First Action</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,183</div><div class="lbl">Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Data Loss Scenario Heatmap — Urgency × Data Value Perception</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Data Loss Scenarios by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Ransomware Panic"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">NAS and server ransomware attacks are rising 40% YoY in Indonesian SMEs. Victims don't know recovery is possible and often pay the ransom. Lumina Data's RAID/NAS expertise is perfectly positioned but not messaged for this scenario. <strong>Est. 35% incremental case volume.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "SSD/NVMe Failure Surprise"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Consumers believe SSDs "don't fail" and are shocked when they do. Current search behavior defaults to software tools (Recuva, EaseUS) which can't help with hardware failure. Educational content + SSD-specific landing page could capture this fast-growing segment. <strong>Est. 28% growth opportunity.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">📸 "Irreplaceable Memories"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">External HDD failure containing wedding/baby photos triggers extreme emotional urgency. These customers have the highest willingness-to-pay (up to Rp 5 juta) but need emotional reassurance, not technical jargon. <strong>Est. 22% premium pricing opportunity.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"My WD Passport just stopped spinning one morning. Five years of photos — my daughter's first steps, our family trips to Bali. I would have paid anything. Rp 5 juta, Rp 10 juta, I didn't care. I just needed someone to tell me it was possible."<div class="v-meta">— Female, 34, External HDD Failure</div></div>
+      <div class="verbatim">"Our office NAS got hit by ransomware on a Friday night. By Monday we'd lost Rp 200 juta in project files. We didn't even know data recovery services existed for NAS — we almost paid the Bitcoin ransom."<div class="v-meta">— Male, 45, IT Director, SME Server Attack</div></div>
+      <div class="verbatim">"I tried Recuva and EaseUS first because YouTube told me to. After 6 hours of failed attempts, I realized I was probably making it worse. That's when I searched 'jasa recovery data Jakarta' and found Lumina."<div class="v-meta">— Male, 26, SSD Failure</div></div>
+      <div class="verbatim">"The clicking sound from my Seagate — I knew instantly. I'd heard about it online. I didn't even try to restart it. I just googled 'hard disk bunyi klik recovery' and called the first professional service I found."<div class="v-meta">— Female, 29, HDD Clicking Failure</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: MILLENNIAL & GEN Z DIGITAL BEHAVIOR
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Millennial & Gen Z Data Storage Behavior</h2>
+        <div class="study-tag">Next-Gen Digital Habits & Recovery Awareness · n=356 · Ages 18–38</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews with Indonesian millennials and Gen Z exploring data storage habits, cloud vs. local backup behavior, awareness of data recovery services, and decision triggers. This cohort increasingly relies on laptops with SSDs/NVMe and external drives but has near-zero backup discipline — creating a growing addressable market for Lumina Data.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">17.8 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">82%</div><div class="lbl">No Backup Routine</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">61%</div><div class="lbl">Unaware Recovery Exists</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">How Younger Indonesians Discover Recovery Services</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Trust Signal Importance by Age Group</div>
+        <div class="chart-wrap"><canvas id="c4_trust"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Data Storage Method — Gen Z vs Millennial</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Laptop SSD/NVMe</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--teal);">78%</div></div></div>
+          <div class="bar-item"><span class="bar-label">External HDD</span><div class="bar-track"><div class="bar-fill" style="width:64%;background:var(--teal);">64%</div></div></div>
+          <div class="bar-item"><span class="bar-label">Google Drive</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--mars-blue);">57%</div></div></div>
+          <div class="bar-item"><span class="bar-label">Phone only</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--mars-blue);">43%</div></div></div>
+          <div class="bar-item"><span class="bar-label">USB flash drive</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--text2);">31%</div></div></div>
+          <div class="bar-item"><span class="bar-label">NAS/Home server</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--text2);">8%</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Younger Consumers Say About Data Recovery</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Didn't know it existed</span>
+          <span class="seg-tag">Sounds expensive</span>
+          <span class="seg-tag">Would Google first</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Scared of data theft</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">DIY mindset</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"I keep everything on my laptop SSD and Google Drive. I never thought about what happens if the SSD just dies. I assumed the cloud had everything but honestly, I only sync like 20% of my files."<div class="v-meta">— Male, 24, Graphic Designer</div></div>
+        <div class="verbatim">"If my hard disk broke, my first instinct would be YouTube tutorials. If that didn't work, I'd ask Twitter. Calling a professional service feels like calling a tow truck — something my parents' generation does."<div class="v-meta">— Female, 21, University Student</div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"My thesis was on an SSD that showed 'disk not initialized.' I cried for two hours before I even started looking for solutions. If someone had an Instagram ad at that moment saying 'We can save your thesis,' I'd have clicked immediately."<div class="v-meta">— Female, 23, University Student</div></div>
+      <div class="verbatim">"I lost 2TB of client video files when my Seagate Backup Plus died. My first thought was 'How much will this cost me in re-shoots?' — not 'Can I recover it?' The recovery cost Rp 2 juta. The re-shoot would have been Rp 15 juta. That math needs to be in your marketing."<div class="v-meta">— Male, 28, Videographer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: SME & ENTERPRISE DATA RESILIENCE
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🏢</div>
+      <div>
+        <h2>SME & Enterprise Data Resilience Study</h2>
+        <div class="study-tag">B2B Decision-Maker Psychographics · n=418 · 4 Buyer Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">IT decision-makers and business owners across Indonesian SMEs and enterprises engaged in 20+ minute conversations about their data backup practices, disaster recovery planning, provider selection criteria, and past data loss incidents. Response lengths were 2.3× longer than our B2B benchmark — data loss is deeply personal even in business contexts. Four distinct buyer archetypes emerged.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Buyer Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">67%</div><div class="lbl">No Disaster Recovery Plan</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">Rp 4.2M</div><div class="lbl">Avg. Willingness-to-Pay</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Provider Selection Criteria — B2B Decision-Makers</div>
+        <div class="chart-wrap"><canvas id="c5_criteria"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">SME Buyer Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🔒 Security-First IT Leads (24%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">NDA-obsessed. Need ISO certifications, Clean Room proof, and written data handling protocols. Will pay premium for verifiable security. Over-index on Ontrack/international brands.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">⏰ Panic Responders (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">No backup plan, no DR strategy. Only search for recovery after a crisis. Speed and WhatsApp responsiveness are the #1 decision factors. Lumina Data's core B2B audience today.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">💰 Cost-Conscious Owners (28%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">SME owners who manage IT themselves. Compare 3–5 providers on price. "No Data No Fee" is the deciding factor. Will send drives via ekspedisi to save on Jakarta travel costs.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">📋 Compliance-Driven (17%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Banking, healthcare, legal sector. Need certified chain-of-custody documentation. Often require on-site service or escorted facility visits. Highest LTV but longest sales cycle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Need-State Gap Analysis — Importance vs. Current Satisfaction</div>
+      <div class="chart-wrap"><canvas id="c5_needs"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Our RAID 5 array on the Dell PowerEdge failed during a power outage. We lost 3 months of accounting data. The first company we called wanted Rp 25 juta and 3 weeks. Lumina Data did it in 4 days for Rp 8 juta. That's how you win a customer for life."<div class="v-meta">— Male, 47, Finance Director, Panic Responder</div></div>
+      <div class="verbatim">"I need to see the Clean Room. I need to meet the technician. My company handles patient medical records — I can't just hand a hard disk to someone and hope for the best. Show me your facility."<div class="v-meta">— Female, 39, Hospital IT Manager, Compliance-Driven</div></div>
+      <div class="verbatim">"We're in Surabaya. Sending drives to Jakarta feels risky. If Lumina Data had a partner location here, or even just a video-monitored intake process, I'd use them for every case."<div class="v-meta">— Male, 35, IT Consultant, Security-First</div></div>
+      <div class="verbatim">"After the ransomware attack, my boss asked why we didn't have backups. I asked why we didn't have budget for backups. Now we have both — and Lumina Data's number saved in three people's phones."<div class="v-meta">— Male, 30, Sysadmin, Panic Responder</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for LuminaData</div>
+    <p class="s-desc">We recommend starting with a customer decision journey study — mapping how data loss victims find and choose recovery providers across Indonesia.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Guarantee-Led"', 'Concept B\n"Expertise-Led"', 'Concept C\n"Transparent Pricing"', 'Concept D\n"Speed-Led"'],
+    datasets: [
+      {label:'Trust', data:[81,74,69,63], backgroundColor:COLORS.blue},
+      {label:'Clarity', data:[76,68,77,58], backgroundColor:COLORS.teal},
+      {label:'Differentiation', data:[72,78,61,54], backgroundColor:COLORS.gold},
+      {label:'Contact Intent', data:[79,64,66,59], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_wtp'), {
+  type: 'bar',
+  data: {
+    labels: ['< Rp 500rb','Rp 500rb–1jt','Rp 1jt–2jt','Rp 2jt–3.5jt','Rp 3.5jt–5jt','> Rp 5jt'],
+    datasets: [
+      {label:'Personal HDD', data:[12,31,34,16,5,2], backgroundColor:COLORS.blue},
+      {label:'Business/Server', data:[3,8,19,28,27,15], backgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const providers = [
+  {name:"Lumina Data", x:62, y:38, size:44, color:COLORS.blue},
+  {name:"Ontrack", x:72, y:22, size:32, color:COLORS.text2},
+  {name:"Stellarinfo", x:58, y:30, size:30, color:COLORS.gold},
+  {name:"Dokter HDD", x:48, y:48, size:28, color:COLORS.coral},
+  {name:"iRecovery", x:52, y:42, size:26, color:COLORS.teal},
+  {name:"Mangga Dua Shops", x:28, y:72, size:38, color:COLORS.text2},
+  {name:"DIY Software", x:68, y:68, size:30, color:COLORS.violet},
+];
+const map = document.getElementById('percMap');
+providers.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Speed', 'Transparency', 'Expertise Proof', 'Price Fairness', 'Data Privacy', 'Communication'],
+    datasets: [
+      {label:"Lumina Data", data:[84,78,82,71,76,88], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Ontrack", data:[62,74,89,38,88,55], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+      {label:"Mangga Dua Shops", data:[44,22,31,82,18,35], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:10,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Jan 2025','Feb 2025','Mar 2025','Apr 2025','May 2025','Jun 2025'],
+    datasets: [
+      {label:"Lumina Data", data:[100,104,108,112,117,121], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Stellarinfo", data:[100,102,101,104,103,106], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"Dokter HDD", data:[100,98,96,97,94,91], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Mangga Dua Shops", data:[100,95,92,88,84,80], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:70,max:130,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: OCCASION HEATMAP ═══
+const heatData = {
+  rows: ['External HDD failure','Laptop SSD/NVMe crash','Server RAID failure','Ransomware attack','Accidental deletion','NAS volume loss','USB corruption','Phone data loss'],
+  cols: ['Low Urgency','Medium','High','Critical','Personal','Business'],
+  vals: [
+    [12,28,42,78,82,34],
+    [8,22,48,71,68,52],
+    [4,8,32,91,12,88],
+    [2,6,28,95,18,82],
+    [38,42,28,14,72,28],
+    [6,12,38,84,8,92],
+    [42,34,18,8,74,22],
+    [28,38,32,22,88,12],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['External HDD\nFailure','Laptop SSD\nCrash','Server RAID\nDown','Ransomware\nAttack','Accidental\nDeletion','NAS Volume\nLoss','USB\nCorruption','Phone Data\nLoss'],
+    datasets: [{
+      data: [84,71,68,52,48,44,31,27],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: GEN Z & MILLENNIAL ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Google Search','YouTube Tutorial','Friend/Colleague','Instagram/TikTok','Forum (Kaskus/Reddit)','Walk-in Local Shop','Other'],
+    datasets: [{
+      data: [41,22,14,9,7,5,2],
+      backgroundColor: [COLORS.deep, COLORS.coral, COLORS.teal, COLORS.gold, COLORS.red, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_trust'), {
+  type: 'bar',
+  data: {
+    labels: ['Google Reviews','WhatsApp Responsiveness','"No Data No Fee"','Clean Room Photos','Testimonials','Years in Business','Social Media Presence'],
+    datasets: [
+      {label:'Gen Z (18–27)', data:[88,82,74,52,68,34,71], backgroundColor:COLORS.teal},
+      {label:'Millennials (28–38)', data:[79,76,81,71,72,62,38], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: SME & ENTERPRISE ═══
+new Chart(document.getElementById('c5_criteria'), {
+  type: 'bar',
+  data: {
+    labels: ["Speed of Recovery","No Data No Fee","Data Confidentiality (NDA)","On-site Processing","Price Transparency","Track Record/Cases","WhatsApp Support","Accepts Ekspedisi","Clean Room Certified"],
+    datasets: [{
+      label:'Importance Score',
+      data: [89,84,81,74,72,68,66,58,53],
+      backgroundColor: [COLORS.blue, COLORS.blue, COLORS.teal, COLORS.teal, COLORS.gold, COLORS.gold, COLORS.text2, COLORS.text2, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:100},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('c5_needs'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'24/7 emergency service', data:[{x:91,y:18}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Remote intake for non-Jakarta', data:[{x:84,y:28}], backgroundColor:COLORS.gold, pointRadius:12},
+      {label:'Retainer/SLA contract', data:[{x:78,y:22}], backgroundColor:COLORS.teal, pointRadius:11},
+      {label:'Chain-of-custody documentation', data:[{x:76,y:34}], backgroundColor:COLORS.violet, pointRadius:11},
+      {label:'Video-monitored facility tour', data:[{x:72,y:26}], backgroundColor:COLORS.blue, pointRadius:10},
+      {label:'Post-recovery backup consulting', data:[{x:68,y:32}], backgroundColor:COLORS.coral, pointRadius:10},
+      {label:'Multi-city presence', data:[{x:64,y:14}], backgroundColor:'#8B9DAF', pointRadius:9},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to B2B Buyers →',font:{weight:'600'}},min:50,max:100},
+      y:{title:{display:true,text:'Current Satisfaction →',font:{weight:'600'}},min:5,max:45}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Satisfaction ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
